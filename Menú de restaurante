@@ -1,0 +1,73 @@
+#Nombre del estudiante: Leydy Johanna Conguta Gonzalez
+#Grupo: 213022_538
+#Programa: Ingeniería de Sistemas
+#Centro: Zona Centro Boyacá - ZCBOY
+
+# ==========================================
+# MATRIZ DE PRODUCTOS DEL RESTAURANTE
+# ==========================================
+
+productos = [
+    ["Bandeja Paisa", "Comidas", 22000],
+    ["Costillas BBQ", "Comidas", 25000],
+    ["Gaseosa", "Bebidas", 12000],
+    ["Jugo natural", "Bebidas", 15000],
+    ["Ensalada mixta", "Saludables", 14000],
+    ["Brevas con arequipe", "Postres", 9000]
+]
+
+# ==========================================
+# DATOS DE LA PROMOCION
+# ==========================================
+
+CATEGORIA_OBJETIVO = "Bebidas"
+PRECIO_MINIMO = 10000
+DESCUENTO = 0.15
+
+# ==========================================
+# FUNCION PARA CALCULAR EL PRECIO FINAL
+# ==========================================
+
+def calcular_precio_final(producto):
+    nombre = producto[0]
+    categoria = producto[1]
+    precio_base = producto[2]
+
+    if categoria == CATEGORIA_OBJETIVO and precio_base > PRECIO_MINIMO:
+        precio_final = precio_base - (precio_base * DESCUENTO)
+    else:
+        precio_final = precio_base
+
+    return precio_final
+
+# ==========================================
+# FUNCION PARA IMPRIMIR LOS RESULTADOS
+# ==========================================
+
+def imprimir_promocion(matriz):
+
+    print("\n==============================================")
+    print("       PROMOCIONES DEL RESTAURANTE")
+    print("==============================================")
+    print(f"{'Producto':<18} {'Precio base':>12} {'Precio final':>14}")
+    print("----------------------------------------------")
+
+    for i in range(len(matriz)):
+        nombre = matriz[i][0]
+        precio_base = matriz[i][2]
+
+        precio_final = calcular_precio_final(matriz[i])
+
+        print(f"{nombre:<18} ${precio_base:>11,.0f} ${precio_final:>13,.0f}")
+
+    print("==============================================")
+
+# ==========================================
+# PROGRAMA PRINCIPAL
+# ==========================================
+
+def principal():
+    imprimir_promocion(productos)
+
+
+principal()
